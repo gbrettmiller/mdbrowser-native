@@ -102,6 +102,8 @@ Detail and test methods are in `vector/research/assumptions/`.
 6. **ASM-006.** Discovery works through `llms.txt`, RSS 2.0 and OPML without a new protocol. *Hypothesis, low confidence.*
 
 ## Open Questions
+How mdBrowser stands against each clause of bonBon's charter, including the charter items still to be decided, is in [docs/bonbon-charter.md](docs/bonbon-charter.md). Update it when one of these questions is settled.
+
 - ~~HTML in documents: strip it or show it literally?~~ Resolved by ADR-002 (2026-10-29): strip tags, comments and declarations, and keep the text between them, matching markdownWeb.
 - **Image semantics.** What exactly do `image`, `inlineImage` and `metaImage` mean, and where should each appear? They are undocumented, so ask in markdownWeb issue #1. Until it is answered they are parsed and draw nothing beyond the body's own images (ADR-006): in the corpus `image` and `inlineImage` repeat a body image, and `metaImage` is in no body.
 - ~~Remote images: load, click-to-load, or block?~~ Resolved in phase 2b (2026-10-29): load automatically by default, with "on click" and "off" in the Web images menu.

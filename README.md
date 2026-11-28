@@ -130,6 +130,7 @@ CI runs the same gates on every pull request: formatting once, then lint, tests 
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Layers, stack, import rules and conventions |
 | [DESIGN.md](DESIGN.md) | The reader stylesheet: typefaces, tokens, size, spacing and palettes |
 | [vector/decisions/](vector/decisions/) | Architecture decision records |
+| [docs/bonbon-charter.md](docs/bonbon-charter.md) | How mdBrowser compares with each clause of bonBon's charter |
 
 ## Acknowledgements
 
