@@ -494,9 +494,13 @@ mod tests {
     #[test]
     fn a_refused_connection_is_unreachable() {
         // Dropped at once. A parallel test could in theory be given the same port
-        // in between; the window is a few microseconds.
+        // in between; the window is a few microseconds. Windows retries a refused
+        // connection for about two seconds before reporting it, so this uses the
+        // app's own limits rather than the tests' short connect timeout.
         let addr = TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap();
-        assert_eq!(source(&format!("http://{addr}/a.md")), Err(ErrorCode::Unreachable));
+        let url = Url::parse(&format!("http://{addr}/a.md")).unwrap();
+        let result = fetch(&url, &Limits::default(), Origin::Trusted).map(|f| f.source);
+        assert_eq!(result, Err(ErrorCode::Unreachable));
     }
 
     #[test]
