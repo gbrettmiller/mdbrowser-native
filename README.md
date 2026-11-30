@@ -120,7 +120,7 @@ cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 ```
 
-CI runs the same gates on every pull request: formatting once, then lint, tests and a release build on Linux x64, Linux ARM64, macOS and Windows. Acceptance scenarios live in [`features/`](features/).
+CI runs the same gates on every pull request: formatting once, then lint and tests on Linux x64, Linux ARM64, macOS and Windows. A release build is added on `main`. The Rust toolchain is pinned in `rust-toolchain.toml`. Acceptance scenarios live in [`features/`](features/).
 
 ## Documentation
 

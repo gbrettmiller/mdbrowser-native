@@ -1,0 +1,6 @@
+# CI builds with exactly this toolchain, so its build cache stays valid until the pin is bumped by
+# hand. rustup reads this file; a Rust without rustup (a distro package) ignores it.
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"
