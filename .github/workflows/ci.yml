@@ -4,13 +4,25 @@ on:
   push:
     branches: [main]
   pull_request:
+  # A weekly run on main refreshes the build cache before GitHub evicts it (after 7 days unused),
+  # so the first pull request after a quiet week starts warm.
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
 
 # Gates run fastest to slowest (Minimum CD reference architecture): format once,
-# then lint, tests and a release build on every supported platform.
+# then lint and tests on every supported platform. The release build runs on main only: a pull
+# request skips it to finish sooner, and release.yml builds it again before any tag ships.
 # A new push to a pull request cancels its older run; main's runs always finish.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# The cache holds dependencies only, so incremental data for this crate would be rebuilt anyway.
+# Line tables keep file and line numbers in a test's backtrace for much less than full debug info.
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
 
 jobs:
   format:
@@ -18,9 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt
+      # Installs the toolchain rust-toolchain.toml pins.
+      - run: rustup toolchain install
       - name: Format
         run: cargo fmt --check
 
@@ -32,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - run: rustup toolchain install
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-about
@@ -50,9 +61,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy
+      - run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
       # Clippy runs per platform because unix and non-unix code paths differ.
       - name: Lint
@@ -60,6 +69,7 @@ jobs:
       - name: Tests
         run: cargo test --no-fail-fast
       - name: Build
+        if: github.event_name != 'pull_request'
         run: cargo build --release
 
   # The single check branch protection requires; it passes only if every job above did.
