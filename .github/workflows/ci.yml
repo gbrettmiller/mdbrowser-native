@@ -57,7 +57,9 @@ jobs:
       fail-fast: false
       matrix:
         # ubuntu-22.04 keeps the glibc floor low (2.35) for future Linux binaries.
-        os: [ubuntu-22.04, ubuntu-24.04-arm, macos-15-intel, windows-latest]
+        # macos-15 is Apple Silicon; release.yml packages on Intel, so both halves of the universal
+        # app run somewhere. If arm64 runners queue for long again, switch this to the Intel image.
+        os: [ubuntu-22.04, ubuntu-24.04-arm, macos-15, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
