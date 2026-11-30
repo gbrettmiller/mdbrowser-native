@@ -36,14 +36,17 @@ fn a_new_push_cancels_the_pull_requests_older_ci_run_but_never_main() {
 }
 
 #[test]
-fn macos_jobs_use_the_intel_runner_while_apple_silicon_runners_are_short() {
-    // macos-latest is Apple Silicon, where jobs waited 15 minutes for a runner and were cancelled
-    // (three times on 2026-11-04). The Intel runner builds the universal app just as well.
+fn ci_runs_macos_on_apple_silicon_and_the_release_packages_on_intel() {
+    // macos-latest floats, so each workflow names its image. CI runs on Apple Silicon: it is
+    // faster and is the chip most Macs have. The release stays on Intel, whose queue is
+    // predictable (Apple Silicon jobs waited 15 minutes for a runner and were cancelled three
+    // times on 2026-11-04); its smoke test runs the universal app's x86_64 half, CI the arm64 half.
     for name in ["ci.yml", "release.yml"] {
-        let text = workflow(name);
-        assert!(!text.contains("macos-latest"), "{name} still uses macos-latest");
-        assert!(text.contains("macos-15-intel"), "{name} has no macOS job");
+        assert!(!workflow(name).contains("macos-latest"), "{name} uses macos-latest");
     }
+    let ci = workflow("ci.yml");
+    assert!(ci.contains(" macos-15,") && !ci.contains("macos-15-intel"), "ci.yml runs macOS on macos-15");
+    assert!(workflow("release.yml").contains("os: macos-15-intel"), "release.yml packages on macos-15-intel");
 }
 
 #[test]
