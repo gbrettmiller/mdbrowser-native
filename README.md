@@ -19,6 +19,19 @@ Get the latest build from the [Releases page](https://github.com/gbrettmiller/md
 
 Each release also has a `SHA256SUMS` file, so you can check a download with `sha256sum -c`.
 
+### Updating
+
+mdBrowser doesn't check for updates or update itself, and it never contacts anyone but the sites you open. To hear about a new version, watch the [Releases page](https://github.com/gbrettmiller/mdbrowser-native/releases) or subscribe to its [feed](https://github.com/gbrettmiller/mdbrowser-native/releases.atom) in a feed reader. The About page (F1) shows the version you have; `mdbrowser --version` prints it too.
+
+To update, download the new release the same way as the first time and install it over the old one:
+
+- **macOS:** drag the new mdBrowser to Applications and replace the old one.
+- **Windows:** run the new `_x64-setup.exe`.
+- **Debian, Ubuntu and derivatives:** `sudo apt install ./mdbrowser_*.deb` with the new file.
+- **AppImage:** download the new file, make it executable, and delete the old one.
+
+The builds are unsigned, so your system warns again, as the first time. Your settings, History and Bookmarks live in your user data folder, apart from the app, so an update leaves them alone.
+
 ### Reading Markdown
 
 mdBrowser opens web addresses: type or paste one into the address bar, or follow a link on the welcome page. Local files open by typing or pasting a path, from the command line (`mdbrowser notes.md`), or with "Open with":
