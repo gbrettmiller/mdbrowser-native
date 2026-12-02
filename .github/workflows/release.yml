@@ -126,7 +126,17 @@ jobs:
       - name: Install cargo-packager
         run: command -v cargo-packager || cargo install --locked cargo-packager --version "${PACKAGER_VERSION}"
       - name: Package
+        id: package
+        # On Linux a failure here may be appimagetool rejecting the cached AppRun; the next step retries.
+        continue-on-error: ${{ runner.os == 'Linux' }}
         run: cargo packager --release --formats "${{ matrix.formats }}"
+      # appimagetool refuses the AppRun that cargo-packager caches with mode 0744 (v0.2.1 release run).
+      # The first attempt leaves it in the cache, so make it world-executable and package again.
+      - name: Package again with AppRun fixed
+        if: runner.os == 'Linux' && steps.package.outcome == 'failure'
+        run: |
+          chmod a+rx ~/.cache/.cargo-packager/AppImage/AppRun-*
+          cargo packager --release --formats "${{ matrix.formats }}"
 
       # Each package must install or unpack and run. On Windows the app is a GUI-subsystem program
       # with no console, so only the exit code is checked there (ADR-009).
