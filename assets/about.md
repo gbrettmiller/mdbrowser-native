@@ -10,7 +10,7 @@ mdBrowser is a browser for the web of Markdown. It reads Markdown from files and
 
 mdBrowser {version}, built for {build}.
 
-Licensed under {licence}, at your option. The source is at [github.com/gbrettmiller/mdbrowser-native](https://github.com/gbrettmiller/mdbrowser-native).
+Licensed under {licence}, at your option. The source is at [github.com/gbrettmiller/mdbrowser-native](https://github.com/gbrettmiller/mdbrowser-native). New versions are announced on its [releases feed](https://github.com/gbrettmiller/mdbrowser-native/releases.atom); mdBrowser never checks for them itself.
 
 ## Licence and credits
 
