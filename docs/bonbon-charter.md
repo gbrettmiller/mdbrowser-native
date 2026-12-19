@@ -36,7 +36,7 @@ ADRs are in [`vector/decisions/`](../vector/decisions/), and behaviour is specif
 | Stylesheets | Differently; reading styles proposed |
 | Table of contents | Not yet |
 | What a site says about itself | Not yet |
-| Replaceable parts | Interpreter: not yet. Runtime: differently |
+| Replaceable parts | Interpreter and runtime: differently |
 | Source of truth | As chartered |
 
 ## Clause by clause
@@ -166,7 +166,7 @@ ADRs are in [`vector/decisions/`](../vector/decisions/), and behaviour is specif
 > * The shell talks to it through a small defined interface, so a different one can be dropped in.
 > * We use standard open source packages for converting Markdown to HTML, and there will be an API that allows other software to handle the conversion.
 
-**Not yet.** mdBrowser parses with pulldown-cmark into its own document tree, never into HTML ([ADR-001](../vector/decisions/ADR-001-native-rendering-own-layout-engine.md)). Whether the parser can be replaced is still to be decided.
+**Differently.** mdBrowser parses with pulldown-cmark straight into its own document tree, never into HTML ([ADR-001](../vector/decisions/ADR-001-native-rendering-own-layout-engine.md)). Reason: there is no HTML conversion to replace or to hand to other software, so the charter's interface and API have nothing to attach to. The parser is an implementation detail, not a published extension point.
 
 > Our runtime engine
 >
