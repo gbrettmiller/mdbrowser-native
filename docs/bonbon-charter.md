@@ -157,7 +157,7 @@ ADRs are in [`vector/decisions/`](../vector/decisions/), and behaviour is specif
 >
 > One of them says where the browser can listen for changes. When a page changes on the server, it's updated in the window.
 
-**Not yet.**
+**Not yet.** Left as it is on 19 December 2026. Only one site serves the file today ([dave.writersweb.org/scripting](https://dave.writersweb.org/scripting/.well-known/bonbon.json), with `urlUpdateSocket`, `urlSearch` and `urlMirrorOf`), and mdBrowser has no WebSocket client, so building it means a new dependency, a licence check and an ADR. It would work as bonBon's does: find the nearest `.well-known/bonbon.json` for the page's folder, open a WebSocket to `urlUpdateSocket`, send `watch <page address>`, and refetch the page (keeping the reader's place) when the server sends `update` and that address.
 
 ### Replaceable parts
 
