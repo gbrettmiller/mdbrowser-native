@@ -124,6 +124,7 @@ How mdBrowser stands against each clause of bonBon's charter, including the char
 - **Accept `text/x-opml` once OPML is read.** bonBon sends `Accept: text/markdown, text/x-opml`. We leave OPML out of our `Accept` until we can read it, so a server offering both formats doesn't send us something we refuse. Add it in the change that reads OPML (see `/.well-known/toc.opml`, the "Table of contents" row of [docs/bonbon-charter.md](docs/bonbon-charter.md); left "Not yet" 2026-12-19).
 - **Interop with other Markdown-web browsers.** Should we share a test corpus, for example with Andrew Shell's browser?
 - Live updates over WebSockets: noted in INT-001 and not yet in scope. The charter's `/.well-known/bonbon.json` `urlUpdateSocket` is the same thing; left "Not yet" 2026-12-19 (see [docs/bonbon-charter.md](docs/bonbon-charter.md)).
+- **Reader scripting: does it belong here, and in what form?** The charter says the reader, not the page, may "automate and add new features" and names no mechanism. Pages stay unable to run anything either way. The options (an embedded scripting language, command-line or file-based automation, or none) each cost something against the no-webview, small-app direction. Left "Not yet" 2026-12-19; see [docs/bonbon-charter.md](docs/bonbon-charter.md).
 - ~~How should in-page anchors map to headings (slug rules)?~~ Resolved in phase 1: GitHub-style slugs (`model::slug`), so anchors written for GitHub work unchanged.
 
 ## Research Status

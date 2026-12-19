@@ -73,7 +73,7 @@ ADRs are in [`vector/decisions/`](../vector/decisions/), and behaviour is specif
 
 **Appearance: differently.** The reader controls typeface, text size, spacing and colours (seven ready-made appearances, or their own colours), through Settings rather than stylesheets. See [Stylesheets](#stylesheets). [ADR-007](../vector/decisions/ADR-007-reader-controls.md).
 
-**Automation and new features: not yet.** Reader scripting is on the list of charter items still to be decided.
+**Automation and new features: not yet.** The charter promises only that the reader, never the page, may automate the browser and add features through programming; Dave's introduction says "we will add features that let the reader add functionality to the browser via programming." It names no mechanism, so there is nothing to match. **Open:** whether reader scripting belongs in mdBrowser, and in what form, is a design question recorded in [VECTOR.md](../VECTOR.md#open-questions); left "Not yet" 2026-12-19.
 
 ### How a page is identified
 
