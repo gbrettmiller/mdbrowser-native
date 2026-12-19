@@ -50,6 +50,16 @@ fn appears_once(w: &mut Browser, text: String) {
     assert_eq!(page_lines(w).iter().filter(|line| **line == text).count(), 1, "{:?}", page_lines(w));
 }
 
+#[then(expr = "the page has the line {string}")]
+fn has_line(w: &mut Browser, text: String) {
+    assert!(page_lines(w).contains(&text), "{:?}", page_lines(w));
+}
+
+#[then(expr = "the page has no line {string}")]
+fn has_no_line(w: &mut Browser, text: String) {
+    assert!(!page_lines(w).contains(&text), "{:?}", page_lines(w));
+}
+
 #[then("the page offers Previous and Next")]
 fn offers_both(w: &mut Browser) {
     offers(w, true, true);

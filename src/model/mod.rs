@@ -10,6 +10,7 @@ pub use frame::{EnclosureLine, Frame, Labels, assemble, frame};
 pub use frontmatter::{Enclosure, FrontMatter, Source};
 mod html;
 mod inlines;
+mod macros;
 pub mod slug;
 
 #[cfg(test)]
@@ -81,6 +82,9 @@ pub enum Block {
 pub struct Document {
     pub blocks: Vec<Block>,
     pub front: FrontMatter,
+    /// The text places the author, date or site itself with a `{{page.…}}` macro, so the browser
+    /// draws no byline of its own.
+    pub byline_placed: bool,
 }
 
 pub fn text_of(spans: &[Span]) -> String {
@@ -150,7 +154,8 @@ pub fn parse(source: &str) -> Document {
     let events: Vec<Event> = Parser::new_ext(body, options).collect();
     let front = yaml.map(frontmatter::parse).unwrap_or_default();
     let blocks = blocks::blocks(&mut blocks::Events::new(events));
-    Document { blocks, front }
+    let (blocks, byline_placed) = macros::expand(blocks, &front);
+    Document { blocks, front, byline_placed }
 }
 
 /// The Markdown as written, drawn as one code block: no front matter parsed away, no byline.
@@ -158,7 +163,7 @@ pub fn parse(source: &str) -> Document {
 pub fn source_document(source: &str) -> Document {
     let source = source.strip_prefix('\u{feff}').unwrap_or(source);
     let text = source.replace("\r\n", "\n").replace('\r', "\n");
-    Document { blocks: vec![Block::Code { lang: None, text }], front: FrontMatter::default() }
+    Document { blocks: vec![Block::Code { lang: None, text }], ..Document::default() }
 }
 
 #[cfg(test)]

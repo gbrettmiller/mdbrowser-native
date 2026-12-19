@@ -108,3 +108,18 @@ markdownWeb issue #5 ("image, inlineImage and metaImage", written by Dave Winer,
 - Drawing the alt text of a standalone-image paragraph as a caption (BonBon shows `inlineImage` this way). This is body rendering, not front matter.
 - Floating an `image` picture in the margin with text flowing around it. It needs layout engine work, and nothing requires it.
 - Using `metaImage` as a thumbnail where a list of posts is shown. We have no such list today.
+
+## Amendment (2026-12-18): `{{page.name}}` places any front matter value in the text
+
+bonBon's charter says "In the text, {{page.title}} is replaced with the title from the front matter, and the same for any other value." bonBon draws no title or byline of its own since 11/11/26: the page places them with macros, in Jekyll's form. Pages generated for bonBon start with `# {{page.title}}` and `By {{page.author}} on {{page.pubDate}}.`, so drawing our own byline as well would say it twice.
+
+**Decision:**
+
+- `FrontMatter.values` keeps every scalar by name: top-level keys as written, and the keys of a nested map after a dot (`source.title`). Lists and empty values are not kept.
+- After parsing, text in paragraphs, headings, quotes, lists, tables and link text has each `{{page.name}}` replaced by its value (spaces inside the braces are optional). The value is plain text: it can't add emphasis, links or HTML. Link addresses and image text are not touched.
+- Code (spans and blocks) is left alone, so a page can show a macro. A macro with no value stays as written, so the writer sees what is missing.
+- `pubDate` reads as a date, as the byline does (`model::readable_date`).
+- Heading anchors are made again from the text the heading shows, so `# {{page.title}}` can be linked as `#my-post`.
+- When a macro for `author`, `pubDate` or `source` was replaced, the document has `byline_placed` and `frame` adds no byline. Pages without those macros look as they did.
+
+**Not taken:** bonBon makes a title macro a link when the front matter has `link`. We don't read `link`, so a title macro is plain text. The image fields still draw nothing of their own, though `{{page.image}}` would place the address as text.
