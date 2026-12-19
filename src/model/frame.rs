@@ -37,7 +37,7 @@ pub fn frame(document: &Document) -> Frame {
     let site = front.source.as_ref().and_then(|source| source.title.clone());
     let byline = [front.author.clone(), date, site].into_iter().flatten().collect::<Vec<_>>().join(" · ");
     Frame {
-        byline: (!byline.is_empty()).then_some(byline),
+        byline: (!byline.is_empty() && !document.byline_placed).then_some(byline),
         description: front.description.clone().filter(|text| !opens_with(document, text)),
         enclosure: front.enclosure.as_ref().map(|enclosure| EnclosureLine {
             url: enclosure.url.clone(),
@@ -162,6 +162,13 @@ mod tests {
     #[test]
     fn no_author_date_or_site_means_no_byline() {
         assert_eq!(frame(&post("title: Plain", "Text")).byline, None);
+    }
+
+    #[test]
+    fn a_byline_the_text_places_is_not_drawn_again() {
+        let doc = post("author: Dave Winer\npubDate: 1 Jan 2023", "By {{page.author}}.");
+        assert_eq!(frame(&doc).byline, None);
+        assert_eq!(texts(&assemble(&doc, &LABELS)), ["By Dave Winer."]);
         assert_eq!(frame(&parse("no front matter")), Frame::default());
     }
 

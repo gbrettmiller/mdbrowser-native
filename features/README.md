@@ -10,7 +10,7 @@ Gherkin specs for user-visible behaviour, ported from the predecessor `mdbrowser
 - `reader-controls.feature` — text size and its limits, the three spacings, custom colours (hex, refusals, readability), reset, and settings files from earlier phases
 - `settings.feature` — appearance (System, Light, Dark), the home page and the Home button, and the built-in welcome page
 - `fallbacks.feature` — a page that isn't Markdown: its Link alternate or `.md` sibling is shown, the reader is told, and `llms.txt` is offered, never substituted
-- `frontmatter.feature` — the shared front matter: byline, description, previous and next, the enclosure line, and values that are missing, of the wrong kind or unknown
+- `frontmatter.feature` — the shared front matter: byline, description, previous and next, the enclosure line, `{{page.name}}` macros, and values that are missing, of the wrong kind or unknown
 - `remote.feature` — pages over `http(s)`: what counts as Markdown, redirects, fetch failures, links across sites, and Open in browser
 - `keyboard-access.feature` — Tab through a page's links, Enter, scrolling by key, and panels giving way in a narrow window. Driven through the pure rules the widgets use; focus on the toolbar and Settings controls is covered by unit tests and screenshots
 - `images.feature` — images from files and the web: formats, what can't be shown, the Web images setting, clicks, linked images, four loads at a time, and the cache

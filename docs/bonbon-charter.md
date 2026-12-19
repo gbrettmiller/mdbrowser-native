@@ -32,7 +32,7 @@ ADRs are in [`vector/decisions/`](../vector/decisions/), and behaviour is specif
 | How a page is identified | Partly as chartered, partly differently, one proposed |
 | Images | As chartered |
 | The shell | As chartered, except tabs: differently |
-| Front matter | As chartered, except `{{page.title}}`: not yet |
+| Front matter | As chartered, except that a title macro isn't a link |
 | Stylesheets | Differently; reading styles proposed |
 | Table of contents | Not yet |
 | What a site says about itself | Not yet |
@@ -133,7 +133,7 @@ ADRs are in [`vector/decisions/`](../vector/decisions/), and behaviour is specif
 
 > In the text, {{page.title}} is replaced with the title from the front matter, and the same for any other value.
 
-**Not yet.**
+**As chartered.** Any front matter value can be placed, `source.title` and other nested keys included, and the value goes in as text, never as Markdown. `pubDate` reads as a date, as in the byline. A macro in code, or for a value the page doesn't have, is shown as written. A page that places its own author, date or site gets no byline of ours, so a page written for bonBon's macros doesn't say it twice. One difference: bonBon turns a title macro into a link when the front matter has a `link`; mdBrowser doesn't read `link`. [ADR-006](../vector/decisions/ADR-006-shared-front-matter.md), amendment of 2026-12-18.
 
 ### Stylesheets
 

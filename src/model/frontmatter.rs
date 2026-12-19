@@ -1,6 +1,8 @@
 //! YAML frontmatter: the shared Web of Markdown vocabulary. Unknown keys and anything malformed are ignored.
 //! Front matter is only ever the block at the very top of a file, as in Jekyll and Hugo.
 
+use std::collections::BTreeMap;
+
 use yaml_rust2::{Yaml, YamlLoader};
 
 /// Splits a leading front matter block from the body. The block opens with `---` on the first
@@ -53,6 +55,9 @@ pub struct FrontMatter {
     pub url_prev: Option<String>,
     pub url_next: Option<String>,
     pub enclosure: Option<Enclosure>,
+    /// Every scalar by name, for `{{page.name}}` in the text: top-level keys as written, and the
+    /// keys of a nested map after a dot (`source.title`). Lists and empty values are not here.
+    pub values: BTreeMap<String, String>,
 }
 
 /// The feed a post came from.
@@ -84,7 +89,28 @@ pub fn parse(yaml: &str) -> FrontMatter {
         url_prev: text(&document["urlPrev"]),
         url_next: text(&document["urlNext"]),
         enclosure: enclosure(&document),
+        values: values(&document),
     }
+}
+
+/// Every scalar under `document`, named by the keys leading to it, joined with dots.
+fn values(document: &Yaml) -> BTreeMap<String, String> {
+    fn collect(yaml: &Yaml, prefix: &str, out: &mut BTreeMap<String, String>) {
+        let Yaml::Hash(map) = yaml else { return };
+        for (key, value) in map {
+            let Yaml::String(key) = key else { continue };
+            let name = if prefix.is_empty() { key.clone() } else { format!("{prefix}.{key}") };
+            match text(value) {
+                Some(text) => {
+                    out.insert(name, text);
+                }
+                None => collect(value, &name, out),
+            }
+        }
+    }
+    let mut out = BTreeMap::new();
+    collect(document, "", &mut out);
+    out
 }
 
 /// A non-blank scalar on one line, with single spaces. Lists, maps and nulls are not text.
@@ -119,6 +145,19 @@ fn is_web_address(url: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn keeps_every_scalar_by_name_for_macros() {
+        let front =
+            parse("title: T\nmood: calm\nyear: 2024\nsource:\n  title: S\n  deep:\n    x: y\ntags: [a, b]\nnothing:\n");
+        let value = |name: &str| front.values.get(name).map(String::as_str);
+        assert_eq!(value("title"), Some("T"));
+        assert_eq!(value("mood"), Some("calm"));
+        assert_eq!(value("year"), Some("2024"));
+        assert_eq!(value("source.title"), Some("S"));
+        assert_eq!(value("source.deep.x"), Some("y"));
+        assert_eq!((value("tags"), value("nothing"), value("source")), (None, None, None));
+    }
 
     #[test]
     fn reads_a_scalar_title() {
@@ -195,7 +234,8 @@ mod tests {
     #[test]
     fn unknown_keys_and_image_fields_are_ignored() {
         let front = parse("generator: g\nurlvideo: v\nimage: i\ninlineImage: i\nmetaImage: m\n");
-        assert_eq!(front, FrontMatter::default());
+        // Nothing is drawn from them; they are only there to be named in a `{{page.…}}` macro.
+        assert_eq!(FrontMatter { values: BTreeMap::new(), ..front }, FrontMatter::default());
     }
 
     #[test]

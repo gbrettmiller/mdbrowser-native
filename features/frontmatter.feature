@@ -155,3 +155,32 @@ Feature: Shared front matter
     Given a file "post.md" containing "---\nimage: http://example.com/a.png\ninlineImage: http://example.com/b.png\nmetaImage: http://example.com/c.png\n---\nText"
     When I view "post.md"
     Then the page shows no images
+
+  # {{page.name}}: the charter's macros. A value goes into the text as plain text.
+
+  Scenario: The title is placed where the writer wants it
+    Given a file "post.md" containing "---\ntitle: My Post\n---\n# {{page.title}}\n\nText"
+    When I view "post.md"
+    Then the page has the line "My Post"
+    And the page has no line "# {{page.title}}"
+
+  Scenario: Placing the author and date means no byline of ours
+    Given a file "post.md" containing "---\nauthor: Dave Winer\npubDate: Sun, 31 Mar 2024 16:17:30 GMT\n---\nBy {{page.author}} on {{page.pubDate}}."
+    When I view "post.md"
+    Then the page has the line "By Dave Winer on 31 March 2024."
+    And there is no byline
+
+  Scenario: Any value in the front matter can be placed
+    Given a file "post.md" containing "---\nmood: calm\nsource:\n  title: Scripting News\n---\n{{ page.mood }} from {{page.source.title}}"
+    When I view "post.md"
+    Then the page has the line "calm from Scripting News"
+
+  Scenario: A macro for a value the page doesn't have stays as written
+    Given a file "post.md" containing "---\ntitle: T\n---\n{{page.nothing}}"
+    When I view "post.md"
+    Then the page has the line "{{page.nothing}}"
+
+  Scenario: Code shows its macros as they are
+    Given a file "post.md" containing "---\ntitle: T\n---\n`{{page.title}}`"
+    When I view "post.md"
+    Then the page has the line "{{page.title}}"
