@@ -31,7 +31,7 @@ ADRs are in [`vector/decisions/`](../vector/decisions/), and behaviour is specif
 | User in control | Appearance: built differently. Automation: not yet |
 | How a page is identified | Partly as chartered, partly differently, one proposed |
 | Images | As chartered |
-| The shell | As chartered, except tabs: not yet |
+| The shell | As chartered, except tabs: differently |
 | Front matter | As chartered, except `{{page.title}}`: not yet |
 | Stylesheets | Differently; reading styles proposed |
 | Table of contents | Not yet |
@@ -121,7 +121,7 @@ ADRs are in [`vector/decisions/`](../vector/decisions/), and behaviour is specif
 
 > Tabs. Each tab holds one page. Clicking a link opens it in the same tab; Cmd-click opens it in a new tab.
 
-**Not yet.** mdBrowser has one page per window.
+**Differently.** mdBrowser has one page per window and no tabs. A link opens in the same window. Reason: the app is for reading one page at a time, and Back, Forward, History and Bookmarks cover returning to a page. [ADR-017](../vector/decisions/ADR-017-one-page-per-window.md).
 
 ### Front matter
 
