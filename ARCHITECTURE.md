@@ -1,6 +1,6 @@
 # Architecture
 
-**Last Updated:** 2026-11-03
+**Last Updated:** 2026-12-18
 
 This file is the technical specification: layers, stack, conventions, structure and import rules. For project intent and direction, see VECTOR.md. Read VECTOR.md first, then this file, before writing code. `/invest-architecture` audits the codebase against what is declared here.
 
@@ -95,6 +95,7 @@ Every module belongs to exactly one layer. If you're unsure where something goes
 - `assets/icon/` — the app icon: `icon.svg` and the simplified `icon-small.svg`, with PNGs, `icon.ico` and `icon.icns` made by `scripts/icons.sh` and committed. `about.toml`, `about.hbs` and `scripts/notices.sh` make `THIRD-PARTY-NOTICES.html` (git-ignored; each release ships it), and CI fails on a dependency licence off the allow-list
 - `assets/about.md` — the About page template (ADR-013): `{version}`, `{build}` and `{licence}` are filled by `session::about`. Its prose (what the app sends and stores, the FAQ) is checked by hand at each release
 - `features/` — Gherkin acceptance scenarios
+- `docs/` — reader-facing documents that aren't doctrine; today `bonbon-charter.md`, the clause-by-clause comparison with bonBon's charter (a change that moves a clause updates it in the same PR)
 - `tests/` — `acceptance/` (the cucumber runner, steps and a local test web server) and `support/` (the shared HTTP test helper)
 - `DESIGN.md` — documents the reader stylesheet in `src/theme/`; the code wins when they disagree
 - `corpus/` — sample Markdown documents for golden tests and manual checks
