@@ -55,6 +55,7 @@ Downloadable apps for Linux, Windows and macOS, so non-technical readers can ins
 - Not an HTML browser. Nothing is ever converted to HTML, and HTML files are not rendered. Every web link is tried in the app, which looks for its Markdown (ADR-005); a page with none gets an error and an offer of the system browser. Only mail leaves the app, after the reader agrees.
 - Not an app platform. Documents carry no styling beyond Markdown's own emphasis, and no scripts. The web of Markdown is for writing and reading only.
 - Not a new format. We adopt the community's conventions rather than inventing our own front matter, discovery or link rules.
+- Not a tabbed browser. One page per window; Back, Forward, History and Bookmarks are how a reader returns (ADR-017).
 - Not an editor (at least not yet). Writers keep their own tools.
 - Not a webview wrapper. No Chromium, WebKit or DOM in the rendering path.
 
